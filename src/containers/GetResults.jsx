@@ -123,7 +123,7 @@ class GetResults extends Component {
     });
 
     let apiurl = TestDefaultValues.apiurl_resultshref;
-    if (process.env.NODE_ENV !== "production") {
+    if (import.meta.env.DEV) {
       apiurl = TestDefaultValues.devapiurl_resultshref;
     }
 
@@ -235,7 +235,7 @@ class GetResults extends Component {
     this.abortController = new AbortController();
 
     let apiurl = TestDefaultValues.apiurl_firstrunhref;
-    if (process.env.NODE_ENV !== 'production') {
+    if (import.meta.env.DEV) {
       apiurl = TestDefaultValues.devapiurl_firstrunhref;
     }
     this.safeSetState({fetchLoading: true});

@@ -107,7 +107,7 @@ class Selects extends Component {
 
   componentDidMount() {
     let apiurl = TestDefaultValues.apiurl_nodes;
-    if (process.env.NODE_ENV !== 'production') {
+    if (import.meta.env.DEV) {
       apiurl = TestDefaultValues.devapiurl_nodes;
     }
     fetch(apiurl)

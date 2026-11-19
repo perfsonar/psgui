@@ -193,7 +193,7 @@ class DrawResults extends Component {
     if (this.props.results.testtype === 'latency') {
       return (
         <div>
-          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -> {this.props.results.tr.test.spec.dest} ({this.props.results["packets-sent"]} packets)</h3>
+          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -&gt; {this.props.results.tr.test.spec.dest} ({this.props.results["packets-sent"]} packets)</h3>
           <div><a href={this.props.results.tr.href + '/runs/first'}>{this.props.results.tr.href}/runs/first</a></div>
           <TestParameters
             tp={this.props.results.tr.test.spec}
@@ -219,7 +219,7 @@ class DrawResults extends Component {
     else if (this.props.results.testtype === 'throughput') {
       return (
         <div>
-          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -> {this.props.results.tr.test.spec.dest} ({this.props.results.tr.tool})</h3>
+          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -&gt; {this.props.results.tr.test.spec.dest} ({this.props.results.tr.tool})</h3>
           <div><a href={this.props.results.tr.href + '/runs/first'}>{this.props.results.tr.href}/runs/first</a></div>
           <TestParameters
             tp={this.props.results.tr.test.spec}
@@ -239,7 +239,7 @@ class DrawResults extends Component {
       console.log(this.props.results);
       return (
         <div>
-          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -> {this.props.results.tr.test.spec.dest} ({this.props.results.tr.tool})</h3>
+          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -&gt; {this.props.results.tr.test.spec.dest} ({this.props.results.tr.tool})</h3>
           <div><a href={this.props.results.tr.href + '/runs/first'}>{this.props.results.tr.href}/runs/first</a></div>
           <TestParameters
             tp={this.props.results.tr.test.spec}
@@ -259,7 +259,7 @@ class DrawResults extends Component {
         console.log(this.props.results.tr.test.spec);
       return (
         <div>
-          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -> {this.props.results.tr.test.spec.dest} ({this.props.results.tr.tool})</h3>
+          <h3>{this.props.results.tr.test.type}: {this.props.results.tr.test.spec.source} -&gt; {this.props.results.tr.test.spec.dest} ({this.props.results.tr.tool})</h3>
           <div><a href={this.props.results.tr.href + '/runs/first'}>{this.props.results.tr.href}/runs/first</a></div>
           <TestParameters
             tp={this.props.results.tr.test.spec}

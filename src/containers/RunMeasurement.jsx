@@ -78,7 +78,7 @@ class RunMeasurement extends Component {
     this.setState({ formData: newFormData }, async () => {
       if (this.state.formData["select-source"] && this.state.formData["select-dest"]) {
         let apiurl = TestDefaultValues.apiurl_testshref;
-        if (process.env.NODE_ENV !== "production") {
+        if (import.meta.env.DEV) {
           apiurl = TestDefaultValues.devapiurl_testshref;
         }
 
@@ -185,7 +185,7 @@ class RunMeasurement extends Component {
     });
     abortController = new AbortController();
     let apiurl = TestDefaultValues.apiurl_run;
-    if (process.env.NODE_ENV !== 'production') {
+    if (import.meta.env.DEV) {
       apiurl = TestDefaultValues.devapiurl_run;
     }
     fetch(apiurl, {

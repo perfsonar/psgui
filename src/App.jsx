@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import RunMeasurement from './containers/RunMeasurement';
 import GetResults from './containers/GetResults';
-import Links from './Links.js';
-import Page404 from './Page404.js';
+import Links from './Links';
+import Page404 from './Page404';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
