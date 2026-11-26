@@ -1,5 +1,5 @@
-import React, { Component } from 'react';
-import { useTable } from "react-table";
+import React from 'react';
+import { tableFeatures, useTable } from '@tanstack/react-table';
 import styled from 'styled-components';
 
 const Styles = styled.div`
@@ -30,80 +30,48 @@ const Styles = styled.div`
       }
     }
   }
-`
+`;
 
-function Table({ columns, data }) {
-  const {
-    getTableProps,
-    getTableBodyProps,
-    headerGroups,
-    rows,
-    prepareRow,
-  } = useTable({
+const features = tableFeatures({});
+
+function ReTable({ columns, data }) {
+  const table = useTable({
+    features,
     columns,
     data,
-  })
+  });
 
   return (
-    <table {...getTableProps()}>
-      <thead>
-        {headerGroups.map((headerGroup) => {
-          const hgProps = headerGroup.getHeaderGroupProps();
-          const { key: hgKey, ...hgRest } = hgProps;
-
-          return (
-            <tr key={hgKey} {...hgRest}>
-              {headerGroup.headers.map((column) => {
-                const colProps = column.getHeaderProps();
-                const { key: colKey, ...colRest } = colProps;
-
-                return (
-                  <th key={colKey} {...colRest}>
-                    {column.render("Header")}
-                  </th>
-                );
-              })}
+    <Styles>
+      <table>
+        <thead>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <th key={header.id} colSpan={header.colSpan}>
+                  {header.isPlaceholder ? null : (
+                    <table.FlexRender header={header} />
+                  )}
+                </th>
+              ))}
             </tr>
-          );
-        })}
-      </thead>
+          ))}
+        </thead>
 
-      <tbody {...getTableBodyProps()}>
-        {rows.map((row) => {
-          prepareRow(row);
-
-          const rowProps = row.getRowProps();
-          const { key: rowKey, ...rowRest } = rowProps;
-
-          return (
-            <tr key={rowKey} {...rowRest}>
-              {row.cells.map((cell) => {
-                const cellProps = cell.getCellProps();
-                const { key: cellKey, ...cellRest } = cellProps;
-
-                return (
-                  <td key={cellKey} {...cellRest}>
-                    {cell.render("Cell")}
-                  </td>
-                );
-              })}
+        <tbody>
+          {table.getRowModel().rows.map((row) => (
+            <tr key={row.id}>
+              {row.getAllCells().map((cell) => (
+                <td key={cell.id}>
+                  <table.FlexRender cell={cell} />
+                </td>
+              ))}
             </tr>
-          );
-        })}
-      </tbody>
-    </table>
+          ))}
+        </tbody>
+      </table>
+    </Styles>
   );
-}
-
-class ReTable extends Component {
-
-  render() {
-		return (
-      <Styles>
-        <Table columns={this.props.columns} data={this.props.data} />
-      </Styles>
-    );
-	}
 }
 
 export default ReTable;

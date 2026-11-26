@@ -10,84 +10,84 @@ import { getReadableNetworkSpeedString, getThousendsDivisionSep } from '../inclu
 
 const AVGcolumns = [
   {
-    Header: "Measurement",
-    accessor: "x",
+    header: "Measurement",
+    accessorKey: "x",
   },
   {
-    Header: "Value",
-    accessor: "y",
+    header: "Value",
+    accessorKey: "y",
   },
 ];
 
 const PTcolumns = [
   {
-    Header: "Packet No.",
-    accessor: "x",
+    header: "Packet No.",
+    accessorKey: "x",
   },
   {
-    Header: "Latency",
-    accessor: "y",
+    header: "Latency",
+    accessorKey: "y",
   },
 ];
 
 const TPcolumns = [
   {
-    Header: "Second",
-    accessor: "x",
+    header: "Second",
+    accessorKey: "x",
   },
   {
-    Header: "Throughput",
-    accessor: "y",
+    header: "Throughput",
+    accessorKey: "y",
   },
 ];
 
 const RTcolumns = [
   {
-    Header: "Nr.",
-    accessor: "x",
+    header: "Nr.",
+    accessorKey: "x",
   },
   {
-    Header: "IP",
-    accessor: "y",
+    header: "IP",
+    accessorKey: "y",
   },
   {
-    Header: "Length (Bytes)",
-    accessor: "z",
+    header: "Length (Bytes)",
+    accessorKey: "z",
   },
   {
-    Header: "TTL",
-    accessor: "p",
+    header: "TTL",
+    accessorKey: "p",
   },
   {
-    Header: "Time (ms)",
-    accessor: "q",
+    header: "Time (ms)",
+    accessorKey: "q",
   },
 ];
 
 const TTcolumns = [
   {
-    Header: "Nr.",
-    accessor: "x",
+    header: "Nr.",
+    accessorKey: "x",
   },
   {
-    Header: "hostname",
-    accessor: "y",
+    header: "hostname",
+    accessorKey: "y",
   },
   {
-    Header: "IP",
-    accessor: "z",
+    header: "IP",
+    accessorKey: "z",
   },
   {
-    Header: "RTT (ms)",
-    accessor: "p",
+    header: "RTT (ms)",
+    accessorKey: "p",
   },
   //~ {
-    //~ Header: "AS Owner",
-    //~ accessor: "q",
+    //~ header: "AS Owner",
+    //~ accessorKey: "q",
   //~ },
   //~ {
-    //~ Header: "AS Number",
-    //~ accessor: "r",
+    //~ header: "AS Number",
+    //~ accessorKey: "r",
   //~ },
 ];
 

@@ -4,12 +4,12 @@ import ReTable from './ReTable';
 
 const columns = [
   {
-    Header: 'Measurement',
-    accessor: 'x',
+    header: 'Measurement',
+    accessorKey: 'x',
   },
   {
-    Header: 'Value',
-    accessor: 'y',
+    header: 'Value',
+    accessorKey: 'y',
   },
 ];
 
